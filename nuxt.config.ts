@@ -1,4 +1,3 @@
-import { pwa } from './app/config/pwa'
 import { appDescription } from './app/constants/index'
 
 export default defineNuxtConfig({
@@ -7,13 +6,11 @@ export default defineNuxtConfig({
     '@unocss/nuxt',
     '@pinia/nuxt',
     '@nuxtjs/color-mode',
-    '@vite-pwa/nuxt',
     '@nuxt/eslint',
   ],
 
-  devtools: {
-    enabled: true,
-  },
+  ssr: false,
+  devtools: false,
 
   app: {
     head: {
@@ -49,9 +46,10 @@ export default defineNuxtConfig({
     typedPages: true,
   },
 
-  compatibilityDate: '2024-08-14',
+  compatibilityDate: '2025-07-15',
 
   nitro: {
+    preset: 'static',
     esbuild: {
       options: {
         target: 'esnext',
@@ -72,6 +70,4 @@ export default defineNuxtConfig({
       },
     },
   },
-
-  pwa,
 })
